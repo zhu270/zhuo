@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>迷你教务系统 · B/S 架构演示</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 表示层 · 结构（HTML）：页面上“有什么” -->
+  <header class="topbar">
+    <div class="brand"><span class="seal">教</span>迷你教务系统<small>B/S 架构教学演示</small></div>
+    <div id="userbox" class="userbox" hidden>
+      <span id="hello"></span>
+      <button id="logout" class="btn ghost" type="button">退出登录</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section id="login" class="card login">
+      <h1>学生登录</h1>
+      <form id="loginForm">
+        <label>学号<input name="id" value="2023001" autocomplete="username"></label>
+        <label>密码<input name="password" type="password" value="123456" autocomplete="current-password"></label>
+        <button class="btn primary" type="submit">登 录</button>
+        <p class="hint">演示账号：2023001 / 123456（张三）<br>　　　　　2023002 / 123456（李四）</p>
+        <p id="loginMsg" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="scores" class="card" hidden>
+      <div class="card-head">
+        <h1>我的成绩</h1>
+        <button id="query" class="btn primary" type="button">查询成绩</button>
+      </div>
+      <table>
+        <thead><tr><th>课程</th><th>学分</th><th>成绩</th><th>绩点</th></tr></thead>
+        <tbody id="tbody">
+          <tr><td colspan="4" class="empty">点击“查询成绩”，浏览器会向服务器发送一个 HTTP 请求</td></tr>
+        </tbody>
+      </table>
+      <div id="summary" class="summary"></div>
+    </section>
+
+    <section class="card netlog">
+      <h2>本页发出的 HTTP 请求<small>教学面板 · 相当于按 F12 → Network</small></h2>
+      <ol id="log"></ol>
+      <p class="note">Cookie 由浏览器自动附带在请求里；服务器设置了 HttpOnly，所以 JavaScript 读不到它，防止被恶意脚本窃取。</p>
+    </section>
+  </main>
+
+  <!-- 表示层 · 行为（JavaScript）：页面“怎么动” -->
+  <script src="app.js"></script>
+</body>
+</html>
