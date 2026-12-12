@@ -1,0 +1,5 @@
+fonts
+__pycache__/
+*.parts/
+output/music.wav
+output/video_noaudio.mp4
