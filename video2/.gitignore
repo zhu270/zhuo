@@ -1,0 +1,6 @@
+fonts
+models
+__pycache__/
+build/*
+!build/timing.json
+*.parts/
