@@ -180,7 +180,7 @@ function hudCity(c, T, k) {
 
 // ---------------------------------------------------------------- 3. time-lapse: days and nights of waiting  [12.9, 16.4]
 const S3 = shot(12.9, 16.45, {});
-S3.day = t => 8.79 + 4.84 * E.sine(clamp((t - 12.95) / 3.35));
+S3.day = t => 8.79 + 2.6 * E.sine(clamp((t - 12.95) / 3.35));   // ~1.5 day/night changes a second at most: no strobing
 S3.cam = t => camKeys(t, [[12.9, C10([-108, 8.5, -108], [-128, 47, -330], 52, 300, 0)], [16.45, C10([-110, 8.0, -118], [-128, 46, -330], 50, 300, 0), E.lin]]);
 function skyAt(d) {
   const ph = d - Math.floor(d);
@@ -189,10 +189,10 @@ function skyAt(d) {
   const m = (a, b) => a.map((v, i) => lerp(v, b[i], day));
   const sunAz = -0.9 + 1.8 * ph;
   return {
-    zen: m([0.003, 0.005, 0.016], [0.13, 0.17, 0.25]), hor: m([0.012, 0.015, 0.03], [0.32, 0.33, 0.35]).map((v, i) => v + [0.3, 0.12, 0.05][i] * dusk),
+    zen: m([0.003, 0.005, 0.016], [0.08, 0.1, 0.15]), hor: m([0.012, 0.015, 0.03], [0.2, 0.205, 0.22]).map((v, i) => v + [0.3, 0.12, 0.05][i] * dusk),
     sunDir: [Math.sin(sunAz), el, -Math.cos(sunAz)], sunCol: [1.2 * day + 0.6 * dusk, 0.9 * day + 0.25 * dusk, 0.6 * day + 0.08 * dusk], sunSize: 0.0006,
     cloudCov: 0.43, cloudSoft: 0.32, cloudDk: m([0.008, 0.009, 0.016], [0.25, 0.26, 0.28]), cloudLt: m([0.02, 0.022, 0.035], [0.6, 0.6, 0.62]).map((v, i) => v + [0.4, 0.15, 0.05][i] * dusk),
-    stars: 1 - clamp(day * 1.6 + dusk), cityAmb: m([0.008, 0.01, 0.02], [0.2, 0.21, 0.23]), amb: m([0.006, 0.008, 0.015], [0.2, 0.21, 0.23]),
+    stars: 1 - clamp(day * 1.6 + dusk), cityAmb: m([0.008, 0.01, 0.02], [0.13, 0.135, 0.15]), amb: m([0.006, 0.008, 0.015], [0.13, 0.135, 0.15]),
     winFrac: lerp(0.62, 0.06, day), farLamps: 1 - clamp(day * 1.4), flood: (1 - day) * 0.3, fogCol: m([0.01, 0.012, 0.02], [0.3, 0.31, 0.33]), day,
   };
 }
@@ -211,7 +211,7 @@ function hudLapse(c, T, k, d) {
   hudText(c, 'SAINT  PETERSBURG', 84, 300, 30, a * 0.95, { sp: 5, weight: 400 });
   hudText(c, '59°57′ N   30°19′ E', 84, 346, 24, a * 0.7, { sp: 2 });
   c.globalAlpha = a * 0.6; c.fillStyle = '#eef2f7'; c.fillRect(84, 380, 220, 1.5); c.globalAlpha = 1;
-  const day = Math.floor(d + 0.0), temp = Math.round(lerp(1, -2, clamp((d - 9) / 4)));
+  const day = Math.floor(d + 0.0), temp = Math.round(lerp(1, -2, clamp((d - 9) / 2.3)));
   hudText(c, `${temp > 0 ? '+' : temp < 0 ? '−' : ''}${Math.abs(temp)}°`, 996, 305, 84, a, { align: 'right', weight: 300 });
   hudText(c, `11 · ${String(day).padStart(2, '0')}`, 996, 382, 26, a * 0.85, { align: 'right', sp: 3 });
   // a thin progress arc for day and night
@@ -307,7 +307,7 @@ S4.cam = t => {
     [16.2, C10([6.4, 4.5, 3.3], [-3, 4.9, 0.6], 46, 6.5, 3)], [18.0, C10([4.9, 4.45, 3.05], [-2.5, 5.3, 0.8], 46, 5.5, 3)],
     [19.75, C10([1.7, 4.6, 2.9], [-1.7, 8.4, 1.15], 50, 3.4, 6), E.inOut], [20.9, C10([0.5, 5.5, 3.5], [-1.8, 7.3, 1.0], 44, 3.0, 8), E.inOut2],
     [21.95, C10([-0.5, 5.8, 4.0], [-2.0, 7.0, 0.95], 42, 3.4, 8), E.lin], [24.0, C10([2.3, 3.75, 4.0], [0, 4.35, 1.45], 44, 3.5, 13), E.inOut],
-    [25.1, C10([2.2, 3.72, 3.9], [0, 4.4, 1.45], 43, 3.4, 13)], [26.8, C10([2.2, 3.62, 3.65], [0, 4.5, 1.45], 46, 3.2, 13), E.inOut2]]);
+    [25.1, C10([2.2, 3.72, 3.9], [0, 4.4, 1.45], 43, 3.4, 13)], [26.8, C10(S4.orbit(26.8), [0, 4.55, 1.45], 52, v3.len(v3.sub(S4.orbit(26.8), [0, 4.4, 1.45])), 12), E.inOut2]]);  // ends where the orbit begins
   else if (t < 33.6) { const p = S4.orbit(t); c = { pos: p, target: [S4.g[0], 4.55, S4.g[2]], fov: 52, focus: v3.len(v3.sub(p, [0, 4.4, 1.45])), aperture: 12, roll: -0.04 * Math.sin((t - 26.8) * 0.9), maxCoc: 60 }; }
   else c = camKeys(t, [[33.6, C10(S4.orbit(33.6), [0, 4.55, 1.45], 52, 2.9, 12)], [34.6, C10([-0.6, 5.6, 2.9], [0.2, 1.5, -4.0], 50, 5, 6), E.inOut]]);
   if (t < 26.8) c.focus = Math.max(1, c.focus);
@@ -715,7 +715,7 @@ S11.frame = t => {
   const ring = t - hit;
   return {
     cam, camPrev: S11.cam(t - SHUT), env: null, partAmb: [0.06, 0.06, 0.08],
-    under: (cm) => CRYS.draw(cm, S11.pos, 0.25, { rot: 0.12 * (t - 77.9) + 0.3, tilt: 0.15 * Math.sin((t - 77.9) * 0.5), gain: 1.3 + 2.2 * Math.exp(-Math.max(0, ring) * 1.5) * (ring > 0 ? 1 : 0),
+    under: (cm) => CRYS.draw(cm, S11.pos, 0.25, { rot: 0.12 * (t - 77.9) + 0.3, tilt: 0.15 * Math.sin((t - 77.9) * 0.5), gain: 1.3 + 2.2 * (1 - Math.exp(-Math.max(0, ring) * 14)) * Math.exp(-Math.max(0, ring) * 1.5),
       sweep: K(t, [[80.6, -1.2], [82.6, 1.4, E.inOut]]), sweepDir: [0.8, 0.6], hue: 0.15 * Math.sin(t * 0.4) }),
     fill: (Q, cam) => {
       // a black night with the city far behind, out of focus
