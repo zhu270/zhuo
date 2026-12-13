@@ -1,0 +1,15 @@
+<!doctype html><html><head><style>@font-face{font-family:Wenkai;src:url(fonts/LXGWWenKai-Medium.ttf)}body{margin:0}</style></head><body><canvas id=c width=1080 height=1920></canvas>
+<script>let ctx = document.getElementById('c').getContext('2d');</script>
+<script src="lib.js"></script><script src="girl.js"></script><script src="world.js"></script>
+<script>
+const q = JSON.parse(decodeURIComponent(location.hash.slice(1) || '{}'));
+const mood = q.mood || 'overcast', t = q.t || 3;
+const cam = Object.assign({x:0, y:-300, z:1}, q.cam || {});
+const env = Object.assign({M: moodMix([[mood,1]])}, q.env || {});
+drawEmbankment(cam, t, env);
+const st = tt => girlPose({t: tt, yaw: 0.3});
+const sim = new GirlSim(st, 0, t);
+const p = girlPose({x: 0, y: GROUND, yaw: 0.3, t});
+drawGirl(p, sim.at(t));
+window.done = true;
+</script></body></html>

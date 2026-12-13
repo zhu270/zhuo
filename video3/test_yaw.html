@@ -1,0 +1,14 @@
+<!doctype html><html><body style="margin:0"><canvas id=c width=2400 height=700></canvas>
+<script>let ctx = document.getElementById('c').getContext('2d');</script>
+<script src="lib.js"></script><script src="girl.js"></script>
+<script>
+ctx.fillStyle = '#c9d3e0'; ctx.fillRect(0,0,2400,700);
+for (let i = 0; i < 12; i++) {
+  const yaw = 1.0 + i * 0.12;
+  ctx.save(); ctx.translate(100 + i * 200, 350); ctx.scale(1.3, 1.3);
+  drawHead(girlPose({yaw}), 1);
+  ctx.restore();
+  ctx.fillStyle = '#000'; ctx.font = '20px sans-serif'; ctx.fillText(yaw.toFixed(2) + ' cy ' + Math.cos(yaw).toFixed(2), 40 + i * 200, 520);
+}
+window.done = true;
+</script></body></html>

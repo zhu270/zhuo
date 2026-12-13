@@ -1,0 +1,23 @@
+<!doctype html><html><body style="margin:0"><canvas id=c width=2400 height=1400></canvas>
+<script>let ctx = document.getElementById('c').getContext('2d');</script>
+<script src="lib.js"></script><script src="girl.js"></script>
+<script>
+ctx.fillStyle = '#c9d3e0'; ctx.fillRect(0,0,2400,1400);
+const poses = [
+ {},
+ {yaw:0.7, look:[0.6,0], smile:0.6},
+ {yaw:-0.8, happy:1, mouthOpen:0.5, smile:0.9},
+ {yaw:Math.PI},
+ {yaw:0.5, armL:{a:150,d:0,b:0}, armR:{a:150,d:0,b:0}, happy:1, mouthOpen:0.6, smile:1, flare:0.8},
+ {armL:{a:-50,d:50,b:45,bend:0.6}, armR:{a:-50,d:50,b:45,bend:0.6}, eyes:0, smile:0.1},
+ {armL:{a:-4,d:-40,b:40,bend:0.5}, armR:{a:-4,d:-40,b:40,bend:0.5}, eyes:1.2, mouthO:1, brow:1, headPitch:0.4, look:[0,-0.8], sparkle:1},
+ {yaw:1.2, legL:{a:0,d:160,b:40,lift:10}, legR:{a:0,d:165,b:-35}, armL:{a:14,d:130,b:-40}, armR:{a:14,d:130,b:40}},
+];
+poses.forEach((o, i) => {
+  const st = t => girlPose(Object.assign({}, o, {t}));
+  const sim = new GirlSim(st, 0, 0.1);
+  const p = girlPose(Object.assign({}, o, {x: 150 + i*300, y: 1250, s: 1.6/1.6*1.55, t:0.1}));
+  drawGirl(p, sim.at(0.1));
+});
+window.done = true;
+</script></body></html>
