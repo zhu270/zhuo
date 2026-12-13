@@ -180,7 +180,7 @@ function hudCity(c, T, k) {
 
 // ---------------------------------------------------------------- 3. time-lapse: days and nights of waiting  [12.9, 16.4]
 const S3 = shot(12.9, 16.45, {});
-S3.day = t => 8.79 + 2.6 * E.sine(clamp((t - 12.95) / 3.35));   // ~1.5 day/night changes a second at most: no strobing
+S3.day = t => 8.79 + 1.6 * E.sine(clamp((t - 12.95) / 3.35));   // three slow day/night changes: no strobing
 S3.cam = t => camKeys(t, [[12.9, C10([-108, 8.5, -108], [-128, 47, -330], 52, 300, 0)], [16.45, C10([-110, 8.0, -118], [-128, 46, -330], 50, 300, 0), E.lin]]);
 function skyAt(d) {
   const ph = d - Math.floor(d);
@@ -211,7 +211,7 @@ function hudLapse(c, T, k, d) {
   hudText(c, 'SAINT  PETERSBURG', 84, 300, 30, a * 0.95, { sp: 5, weight: 400 });
   hudText(c, '59°57′ N   30°19′ E', 84, 346, 24, a * 0.7, { sp: 2 });
   c.globalAlpha = a * 0.6; c.fillStyle = '#eef2f7'; c.fillRect(84, 380, 220, 1.5); c.globalAlpha = 1;
-  const day = Math.floor(d + 0.0), temp = Math.round(lerp(1, -2, clamp((d - 9) / 2.3)));
+  const day = Math.floor(d + 0.0), temp = Math.round(lerp(1, -2, clamp((d - 9) / 1.3)));
   hudText(c, `${temp > 0 ? '+' : temp < 0 ? '−' : ''}${Math.abs(temp)}°`, 996, 305, 84, a, { align: 'right', weight: 300 });
   hudText(c, `11 · ${String(day).padStart(2, '0')}`, 996, 382, 26, a * 0.85, { align: 'right', sp: 3 });
   // a thin progress arc for day and night
